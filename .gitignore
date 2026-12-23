@@ -1,0 +1,14 @@
+# Secrets must never be committed
+.env
+.env.*
+*.pem
+*.key
+keystore/
+
+# Local files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,42 @@
+name: Check WPIPs
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Test the check script
+        run: python3 -m unittest discover -s scripts -v
+
+      - name: Check a pull request
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          NUMBER_ASSIGNED: ${{ contains(github.event.pull_request.labels.*.name, 'number-assigned') }}
+          REPO_PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          # Use the rules from the target branch, so a pull request cannot relax them for itself.
+          mkdir -p "$RUNNER_TEMP/rules"
+          git show "$BASE_SHA:scripts/check_wpips.py" > "$RUNNER_TEMP/rules/check_wpips.py"
+          python3 "$RUNNER_TEMP/rules/check_wpips.py" --root . --links --base "$BASE_SHA"
+
+      - name: Check the main branch
+        if: github.event_name == 'push'
+        env:
+          REPO_PRIVATE: ${{ github.event.repository.private }}
+        run: python3 scripts/check_wpips.py --links
