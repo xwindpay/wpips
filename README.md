@@ -11,7 +11,7 @@ around it. This repository stores the proposals and their history.
 <!-- wpip-table:start -->
 | Number | Title | Authors | Type | Status |
 |---|---|---|---|---|
-| [1](wpip-0001.md) | WPIP Purpose and Process | EAMAM ABU ZAFOUR (@xwindpay) | Process | Draft |
+| [1](wpip-0001.md) | WPIP Purpose and Process | EAMAM ABU ZAFOUR (@xwindpay) | Process | Review |
 <!-- wpip-table:end -->
 
 ## Status
